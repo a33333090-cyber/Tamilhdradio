@@ -6,64 +6,178 @@
 <title>Tamil HD Radio</title>
 <style>
 body{background:#111;color:#fff;font-family:sans-serif;margin:0;padding:15px}
+body.light{background:#fff;color:#000}
+body.big{font-size:20px}
+body.big button{font-size:20px}
 h1{color:#ffcc00;text-align:center}
 h2{color:#ffcc00;margin-top:25px}
+#player{position:sticky;top:0;background:#111;padding:10px 0;z-index:9}
+body.light #player{background:#fff}
 audio{width:100%;margin:10px 0}
-#now{text-align:center;color:#ffcc00;min-height:24px}
-input{width:100%;padding:12px;border-radius:10px;border:0;box-sizing:border-box;margin:10px 0;font-size:16px}
+#now{text-align:center;color:#ffcc00;min-height:24px;font-weight:bold}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #555;box-sizing:border-box;margin:6px 0;font-size:16px}
 button{display:block;width:100%;padding:14px;margin:8px 0;border:0;border-radius:10px;background:#222;color:#fff;font-size:16px;text-align:left}
+body.light button{background:#eee;color:#000}
 .row{display:flex;gap:8px}
 .row button:first-child{flex:1}
 .star{width:55px;text-align:center;color:#ffcc00;font-size:20px}
+.ctrl{display:flex;gap:8px}
+.ctrl button{text-align:center;font-size:22px}
+.add{background:#ffcc00;color:#000;text-align:center;font-weight:bold}
+.tools{display:flex;gap:8px}
+.tools button{text-align:center}
+#recBtn{color:#ff4444}
+#dl{display:none;background:#ffcc00;color:#000;text-align:center;font-weight:bold;padding:14px;border-radius:10px;text-decoration:none;margin:8px 0}
 </style>
 </head>
 <body>
 <h1>📻 Tamil HD Radio</h1>
+<div id="player">
 <div id="now">ஒரு வானொலியை தேர்ந்தெடுங்க</div>
-<audio id="audio" controls></audio>
+<audio id="audio" controls crossorigin="anonymous"></audio>
+<div class="ctrl">
+<button id="prevBtn">⏮</button>
+<button id="playBtn">▶ / ⏸</button>
+<button id="nextBtn">⏭</button>
+<button id="recBtn">⏺</button>
+</div>
+<div id="recMsg"></div>
+<a id="dl" download="radio-record.webm">⬇️ பதிவை இறக்கு</a>
+<label>🔊 சத்தம்</label>
+<input type="range" id="vol" min="0" max="100" value="100">
+<label>😴 Sleep Timer</label>
+<select id="sleep">
+<option value="0">இல்லை</option>
+<option value="15">15 நிமிஷம்</option>
+<option value="30">30 நிமிஷம்</option>
+<option value="60">60 நிமிஷம்</option>
+</select>
+<div id="sleepMsg"></div>
+</div>
+<div class="tools">
+<button id="shareBtn">🔗 பகிர்</button>
+<button id="themeBtn">☀️ / 🌙</button>
+<button id="fontBtn">🔠 பெருசு</button>
+</div>
 <input id="search" placeholder="🔍 வானொலி தேடுங்க...">
+<h2>➕ வானொலி சேர்</h2>
+<input id="newName" placeholder="வானொலி பேர்">
+<input id="newUrl" placeholder="ஒலிபரப்பு Link (https://...)">
+<button class="add" id="addBtn">➕ சேர்</button>
 <div id="sections">ஏத்திக்கிட்டு இருக்கு...</div>
 <script>
-let stations=[];
+let stations=[],queue=[],cur=-1,sleepTimer=null;
+let recorder=null,chunks=[],recStart=0,recInt=null;
 let favs=JSON.parse(localStorage.getItem('favs')||'[]');
+let mine=JSON.parse(localStorage.getItem('mine')||'[]');
+let recent=JSON.parse(localStorage.getItem('recent')||'[]');
 const audio=document.getElementById('audio');
-function play(s){
+function play(s,list){
+queue=list||stations;cur=queue.indexOf(s);
 audio.src=s.url_resolved;audio.play();
 document.getElementById('now').textContent='▶ '+s.name;
+recent=[s].concat(recent.filter(r=>r.url_resolved!==s.url_resolved)).slice(0,10);
+localStorage.setItem('recent',JSON.stringify(recent));
 }
+document.getElementById('playBtn').onclick=()=>{
+if(!audio.src)return;
+if(audio.paused)audio.play();else audio.pause();
+};
+document.getElementById('nextBtn').onclick=()=>{
+if(queue.length)play(queue[(cur+1)%queue.length],queue);
+};
+document.getElementById('prevBtn').onclick=()=>{
+if(queue.length)play(queue[(cur-1+queue.length)%queue.length],queue);
+};
+document.getElementById('recBtn').onclick=()=>{
+let btn=document.getElementById('recBtn');
+let msg=document.getElementById('recMsg');
+if(recorder&&recorder.state==='recording'){recorder.stop();return}
+if(!audio.src||audio.paused){alert('முதல்ல ஒரு வானொலியை ஓட விடுங்க');return}
+try{
+let stream=audio.captureStream();
+recorder=new MediaRecorder(stream);
+chunks=[];
+recorder.ondataavailable=e=>chunks.push(e.data);
+recorder.onstop=()=>{
+clearInterval(recInt);
+btn.textContent='⏺';
+msg.textContent='பதிவு முடிஞ்சது';
+let blob=new Blob(chunks,{type:'audio/webm'});
+let dl=document.getElementById('dl');
+dl.href=URL.createObjectURL(blob);
+dl.style.display='block';
+};
+recorder.start();
+btn.textContent='⏹';
+recStart=Date.now();
+recInt=setInterval(()=>{
+let s=Math.floor((Date.now()-recStart)/1000);
+msg.textContent='🔴 பதிவாகுது... '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+},500);
+}catch(e){
+alert('இந்த வானொலியை பதிவு பண்ண முடியலை, வேற வானொலில முயற்சி பண்ணுங்க');
+}
+};
+document.getElementById('vol').oninput=e=>{audio.volume=e.target.value/100};
+document.getElementById('sleep').onchange=e=>{
+clearTimeout(sleepTimer);
+let m=+e.target.value;
+document.getElementById('sleepMsg').textContent=m?m+' நிமிஷத்துல நிக்கும்':'';
+if(m)sleepTimer=setTimeout(()=>{audio.pause();document.getElementById('sleepMsg').textContent='நிறுத்தியாச்சு 😴'},m*60000);
+};
+document.getElementById('shareBtn').onclick=()=>{
+let data={title:'Tamil HD Radio',url:location.href};
+if(navigator.share)navigator.share(data);
+else{navigator.clipboard.writeText(location.href);alert('Link Copy ஆயிடுச்சு!')}
+};
+document.getElementById('themeBtn').onclick=()=>document.body.classList.toggle('light');
+document.getElementById('fontBtn').onclick=()=>document.body.classList.toggle('big');
 function isFav(s){return favs.some(f=>f.url_resolved===s.url_resolved)}
 function toggleFav(s){
 if(isFav(s)){favs=favs.filter(f=>f.url_resolved!==s.url_resolved)}
 else{favs.push(s)}
 localStorage.setItem('favs',JSON.stringify(favs));draw();
 }
-function makeRow(s){
+function makeRow(s,del,list){
 let row=document.createElement('div');row.className='row';
 let b=document.createElement('button');b.textContent='▶ '+s.name;
-b.onclick=()=>play(s);
+b.onclick=()=>play(s,list);
 let st=document.createElement('button');st.className='star';
 st.textContent=isFav(s)?'★':'☆';
 st.onclick=()=>toggleFav(s);
-row.appendChild(b);row.appendChild(st);return row;
+row.appendChild(b);row.appendChild(st);
+if(del){
+let d=document.createElement('button');d.className='star';
+d.textContent='🗑';
+d.onclick=()=>{
+mine=mine.filter(m=>m.url_resolved!==s.url_resolved);
+localStorage.setItem('mine',JSON.stringify(mine));draw();
+};
+row.appendChild(d);
+}
+return row;
 }
 function has(s,words){
 let t=(s.name+' '+(s.tags||'')).toLowerCase();
 return words.some(w=>t.includes(w));
 }
-function section(title,list,box){
+function section(title,list,box,del){
 if(list.length===0)return;
 let h=document.createElement('h2');
 h.textContent=title+' ('+list.length+')';box.appendChild(h);
-list.forEach(s=>box.appendChild(makeRow(s)));
+list.forEach(s=>box.appendChild(makeRow(s,del,list)));
 }
 function draw(){
 let q=document.getElementById('search').value.toLowerCase();
 let box=document.getElementById('sections');box.innerHTML='';
 if(q){
-section('🔍 தேடினது',stations.filter(s=>s.name.toLowerCase().includes(q)),box);
+section('🔍 தேடினது',mine.concat(stations).filter(s=>s.name.toLowerCase().includes(q)),box);
 return;
 }
 section('⭐ பிடித்தவை',favs,box);
+section('🕘 சமீபத்தில் கேட்டவை',recent,box);
+section('📻 என்னுடைய வானொலிகள்',mine,box,true);
 section('🔥 பிரபலமானவை',stations.slice(0,20),box);
 section('🎼 இசையமைப்பாளர் / பாடகர்கள்',stations.filter(s=>has(s,['ilaiyaraaja','ilayaraja','ilaiyaraja','rahman','spb','balasubrahmanyam','yesudas','anirudh','yuvan','harris','vidyasagar','deva','viswanathan','sid sriram','singer','music director'])),box);
 section('🙏 பக்தி',stations.filter(s=>has(s,['bhakthi','bhakti','devotional','temple','kovil','murugan','vinayagar','ayyappan','jesus','christian','islam','muslim','quran','hindu','spiritual','sivan','amman','perumal','god'])),box);
@@ -72,6 +186,17 @@ section('🌍 உலக வானொலிகள்',stations.filter(s=>s.countr
 section('📻 எல்லா வானொலிகளும்',stations,box);
 }
 document.getElementById('search').oninput=draw;
+document.getElementById('addBtn').onclick=()=>{
+let name=document.getElementById('newName').value.trim();
+let url=document.getElementById('newUrl').value.trim();
+if(!name||!url){alert('பேரும் Link-ம் ரெண்டும் போடுங்க');return}
+if(!url.startsWith('https')){alert('Link https:// ல ஆரம்பிக்கணும்');return}
+mine.push({name:name,url_resolved:url});
+localStorage.setItem('mine',JSON.stringify(mine));
+document.getElementById('newName').value='';
+document.getElementById('newUrl').value='';
+draw();alert('சேத்தாச்சு!');
+};
 fetch('https://all.api.radio-browser.info/json/stations/search?language=tamil&hidebroken=true&order=clickcount&reverse=true&limit=500')
 .then(r=>r.json())
 .then(data=>{
