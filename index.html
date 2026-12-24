@@ -26,7 +26,7 @@ const player=document.getElementById('player');
 const now=document.getElementById('now');
 let current=null;
 
-fetch('https://de1.api.radio-browser.info/json/stations/search?language=tamil&hidebroken=true&order=clickcount&reverse=true&limit=20')
+fetch('https://nl1.api.radio-browser.info/json/stations/search?language=tamil&hidebroken=true&order=clickcount&reverse=true&limit=20')
 .then(r=>r.json())
 .then(data=>{
   stations=data.filter(s=>s.url_resolved && s.url_resolved.startsWith('https'));
@@ -42,7 +42,7 @@ function show(items){
     const name=document.createElement('span');
     name.textContent=s.name;
     const btn=document.createElement('button');
-    btn.textContent=(current===s.station uuid && !player.paused)?'⏹':'▶';
+    btn.textContent=(current===s.stationuuid && !player.paused)?'⏹':'▶';
     btn.onclick=()=>{
       if(current===s.stationuuid && !player.paused){
         player.pause(); now.textContent='நிறுத்தப்பட்டது';
