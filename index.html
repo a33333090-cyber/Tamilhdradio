@@ -129,13 +129,23 @@ audio{display:none}
 <label>🔊 சத்தம்</label>
 <input type="range" id="volume" min="0" max="100" value="100">
 <button id="eqBtn" style="text-align:center">🎚️ </button>
-<div id="eqPanel" class="panel">
-<label>பேஸ் (கனமான சத்தம்)</label>
-<input type="range" class="eq" data-i="0" min="-15" max="15" value="0">
-<label>நடு சத்தம் (குரல்)</label>
-<input type="range" class="eq" data-i="1" min="-15" max="15" value="0">
-<label>ட்ரெபிள் (கூர்மையான சத்தம்)</label>
-<input type="range" class="eq" data-i="2" min="-15" max="15" value="0">
+<div id="eqPanel" class="panel" style="display:none">
+<div style="display:flex;justify-content:space-between;align-items:center"><b>🎚 Equalizer</b><label>On <input type="checkbox" id="eqOn" checked style="width:auto"></label></div>
+<div style="display:flex;gap:6px;overflow-x:auto;padding:12px 0">
+<button class="eqPreset" data-p="Normal" style="width:auto;padding:8px 14px">Normal</button>
+<button class="eqPreset" data-p="Classical" style="width:auto;padding:8px 14px">Classical</button>
+<button class="eqPreset" data-p="Dance" style="width:auto;padding:8px 14px">Dance</button>
+<button class="eqPreset" data-p="Flat" style="width:auto;padding:8px 14px">Flat</button>
+<button class="eqPreset" data-p="Folk" style="width:auto;padding:8px 14px">Folk</button>
+<button class="eqPreset" data-p="Heavy" style="width:auto;padding:8px 14px">Heavy</button>
+</div>
+<div style="display:flex;justify-content:space-around">
+<div style="text-align:center"><div class="eqVal">0 dB</div><div style="height:150px;display:flex;align-items:center;justify-content:center"><input class="eq" data-i="0" type="range" min="-15" max="15" value="0" style="width:130px;transform:rotate(-90deg)"></div><div>60Hz</div></div>
+<div style="text-align:center"><div class="eqVal">0 dB</div><div style="height:150px;display:flex;align-items:center;justify-content:center"><input class="eq" data-i="1" type="range" min="-15" max="15" value="0" style="width:130px;transform:rotate(-90deg)"></div><div>230Hz</div></div>
+<div style="text-align:center"><div class="eqVal">0 dB</div><div style="height:150px;display:flex;align-items:center;justify-content:center"><input class="eq" data-i="2" type="range" min="-15" max="15" value="0" style="width:130px;transform:rotate(-90deg)"></div><div>910Hz</div></div>
+<div style="text-align:center"><div class="eqVal">0 dB</div><div style="height:150px;display:flex;align-items:center;justify-content:center"><input class="eq" data-i="3" type="range" min="-15" max="15" value="0" style="width:130px;transform:rotate(-90deg)"></div><div>3.6KHz</div></div>
+<div style="text-align:center"><div class="eqVal">0 dB</div><div style="height:150px;display:flex;align-items:center;justify-content:center"><input class="eq" data-i="4" type="range" min="-15" max="15" value="0" style="width:130px;transform:rotate(-90deg)"></div><div>14KHz</div></div>
+</div>
 </div>
 </div>
 
@@ -158,14 +168,14 @@ document.getElementById('bars').classList.toggle('paused',!playing);
 function play(s,list){
 queue=list||stations;cur=queue.indexOf(s);current=s;
 if(document.getElementById('listPage').style.display!=='none')history.pushState({player:true},'');
-let nb=document.getElementById('nowBar');nb.style.display='block';nb.innerHTML='🔴 '+s.name+' <button style="float:right;background:#fff;color:#e50914;border:none;border-radius:50%;width:42px;height:42px;font-size:18px" onclick="event.stopPropagation();document.getElementById(\'playBtn\').click();this.textContent=audio.paused?\'▶\':\'⏸\'">⏸</button>';
+let nb=document.getElementById('nowBar');nb.style.display='block';nb.innerHTML='🔴 '+s.name+' <button style="float:right;background:#fff;color:#e50914;border:none;border-radius:50%;width:36px;height:36px;padding:0;margin:-8px 0;font-size:16px;line-height:36px" onclick="event.stopPropagation();document.getElementById(\'playBtn\').click();this.textContent=audio.paused?\'▶\':\'⏸\'">⏸</button>';
 audio.src=s.url_resolved;audio.play();
 document.getElementById('listPage').style.display='none';
 document.getElementById('playerPage').style.display='block';
 document.getElementById('stationName').textContent=s.name;
 document.getElementById('favBtn').textContent=isFav(s)?'⭐':'☆';
 setPlayingUI(true);
-recent=[s].concat(recent.filter(r=>r.url_resolved!==s.url_resolved)).slice(0,10);
+recent=[s].concat(recent.filter(
 save('recent',recent);
 window.scrollTo(0,0);
 }
@@ -194,23 +204,39 @@ document.getElementById('eqBtn').onclick=()=>{
 let p=document.getElementById('eqPanel');
 p.style.display=p.style.display==='block'?'none':'block';
 };
-document.querySelectorAll('.eq').forEach(sl=>{
-sl.oninput=()=>{
-if(!eqCtx){
+function ensureEq(){
+if(eqCtx)return true;
 try{
 audio.crossOrigin='anonymous';
 eqCtx=new (window.AudioContext||window.webkitAudioContext)();
 let src=eqCtx.createMediaElementSource(audio);
-let types=['lowshelf','peaking','highshelf'],freqs=[200,1000,4000];
+let types=['lowshelf','peaking','peaking','peaking','highshelf'],freqs=[60,230,910,3600,14000];
 eqFilters=types.map((t,i)=>{
 let f=eqCtx.createBiquadFilter();f.type=t;f.frequency.value=freqs[i];return f;
 });
-src.connect(eqFilters[0]);eqFilters[0].connect(eqFilters[1]);
-eqFilters[1].connect(eqFilters[2]);eqFilters[2].connect(eqCtx.destination);
-}catch(e){alert('இந்த வானொலில ஈகுலைசர் வேலை செய்யலை');return}
+src.connect(eqFilters[0]);
+for(let i=0;i<4;i++)eqFilters[i].connect(eqFilters[i+1]);
+eqFilters[4].connect(eqCtx.destination);
+return true;
+}catch(e){alert('இந்த வானொலியில் சமநிலை வேலை செய்யாது');return false}
 }
-eqCtx.resume();
-eqFilters[+sl.dataset.i].gain.value=+sl.value;
+function applyEq(){
+let on=document.getElementById('eqOn').checked;
+document.querySelectorAll('.eq').forEach(sl=>{
+sl.parentElement.parentElement.querySelector('.eqVal').textContent=sl.value+' dB';
+if(eqFilters[+sl.dataset.i])eqFilters[+sl.dataset.i].gain.value=on?sl.value:0;
+});
+}
+document.querySelectorAll('.eq').forEach(sl=>{
+sl.oninput=()=>{if(ensureEq()){eqCtx.resume();applyEq()}};
+});
+document.getElementById('eqOn').onchange=()=>{if(ensureEq()){eqCtx.resume();applyEq()}};
+let eqPresets={Normal:[3,1,0,1,3],Classical:[4,3,0,2,4],Dance:[6,3,0,2,5],Flat:[0,0,0,0,0],Folk:[3,1,2,1,0],Heavy:[7,4,-1,3,6]};
+document.querySelectorAll('.eqPreset').forEach(b=>{
+b.onclick=()=>{
+let v=eqPresets[b.dataset.p];
+document.querySelectorAll('.eq').forEach((sl,i)=>sl.value=v[i]);
+if(ensureEq()){eqCtx.resume();applyEq()}
 };
 });
 function togglePanel(id){
