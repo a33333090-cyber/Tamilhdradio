@@ -153,6 +153,7 @@ document.getElementById('bars').classList.toggle('paused',!playing);
 }
 function play(s,list){
 queue=list||stations;cur=queue.indexOf(s);current=s;
+if(document.getElementById('listPage').style.display!=='none')history.pushState({player:true},'');
 audio.src=s.url_resolved;audio.play();
 document.getElementById('listPage').style.display='none';
 document.getElementById('playerPage').style.display='block';
@@ -163,7 +164,8 @@ recent=[s].concat(recent.filter(r=>r.url_resolved!==s.url_resolved)).slice(0,10)
 save('recent',recent);
 window.scrollTo(0,0);
 }
-document.getElementById('backBtn').onclick=()=>{
+document.getElementById('backBtn').onclick=()=>history.back();
+window.onpopstate=()=>{
 document.getElementById('playerPage').style.display='none';
 document.getElementById('listPage').style.display='block';
 draw();
