@@ -395,12 +395,19 @@ document.getElementById('newName').value='';
 document.getElementById('newUrl').value='';
 view='all';draw();alert('சேத்தாச்சு!');
 };
-fetch('https://all.api.radio-browser.info/json/stations/search?language=tamil&hidebroken=true&order=clickcount&reverse=true&limit=500')
-.then(r=>r.json())
-.then(data=>{
+async function loadStations(){
+let servers=['https://de1.api.radio-browser.info','https://de2.api.radio-browser.info','https://nl1.api.radio-browser.info'];
+for(let srv of servers){
+try{
+let r=await fetch(srv+'/json/stations/search?language=tamil&hidebroken=true&order=clickcount&reverse=true&limit=500');
+let data=await r.json();
 stations=data.filter(s=>s.url_resolved.startsWith('https'));
-draw();
-});
+draw();return;
+}catch(e){}
+}
+stations=[];draw();
+}
+loadStations();
 </script>
 </body>
 </html>
