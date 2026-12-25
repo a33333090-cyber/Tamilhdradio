@@ -151,6 +151,7 @@ audio{display:none}
 
 <audio id="audio"></audio>
 <script>
+<script>window.onerror=function(m,s,l){alert('Error: '+m+' Line: '+l)};</script>
 let stations=[],queue=[],cur=-1,current=null,sleepTimer=null,view='all',fs=16;
 let favs=JSON.parse(localStorage.getItem('favs')||'[]');
 let mine=JSON.parse(localStorage.getItem('mine')||'[]');
