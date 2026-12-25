@@ -176,7 +176,7 @@ document.getElementById('playerPage').style.display='block';
 document.getElementById('stationName').textContent=s.name;
 document.getElementById('favBtn').textContent=isFav(s)?'⭐':'☆';
 setPlayingUI(true);
-recent=[s].concat(recent.filter(
+recent=[s].concat(recent.filter(x=>x!=s));
 save('recent',recent);
 window.scrollTo(0,0);
 }
