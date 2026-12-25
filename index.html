@@ -54,7 +54,7 @@ input[type=range]{width:100%;accent-color:#ff4d8d}
 audio{display:none}
 #playerPage{position:relative}
 #volume{position:absolute;left:-15px;top:245px;width:120px;transform:rotate(-90deg)}
-#eqBtn{position:absolute;right:10px;top:215px;width:auto;padding:10px 12px}
+#eqBtn{position:absolute;right:15px;top:95px;width:52px;height:52px;border-radius:50%;padding:0;font-size:24px}
 </style>
 </head>
 <body>
@@ -128,7 +128,7 @@ audio{display:none}
 </div>
 <label>🔊 சத்தம்</label>
 <input type="range" id="volume" min="0" max="100" value="100">
-<button id="eqBtn" style="text-align:center">🎚️ ஈகுலைசர்</button>
+<button id="eqBtn" style="text-align:center">🎚️ </button>
 <div id="eqPanel" class="panel">
 <label>பேஸ் (கனமான சத்தம்)</label>
 <input type="range" class="eq" data-i="0" min="-15" max="15" value="0">
@@ -158,7 +158,7 @@ document.getElementById('bars').classList.toggle('paused',!playing);
 function play(s,list){
 queue=list||stations;cur=queue.indexOf(s);current=s;
 if(document.getElementById('listPage').style.display!=='none')history.pushState({player:true},'');
-let nb=document.getElementById('nowBar');nb.style.display='block';nb.textContent='🔴 இப்போ ஒலிக்கிறது: '+s.name+'  ▶ தொடுங்க';
+let nb=document.getElementById('nowBar');nb.style.display='block';nb.innerHTML='🔴 '+s.name+' <button style="float:right;background:#fff;color:#e50914;border:none;border-radius:50%;width:42px;height:42px;font-size:18px" onclick="event.stopPropagation();document.getElementById(\'playBtn\').click();this.textContent=audio.paused?\'▶\':\'⏸\'">⏸</button>';
 audio.src=s.url_resolved;audio.play();
 document.getElementById('listPage').style.display='none';
 document.getElementById('playerPage').style.display='block';
