@@ -150,6 +150,7 @@ audio{display:none}
 </div>
 
 <audio id="audio"></audio>
+<script>onerror=e=>alert(e)</script>
 <script>
 let stations=[],queue=[],cur=-1,current=null,sleepTimer=null,view='all',fs=16;
 let favs=JSON.parse(localStorage.getItem('favs')||'[]');
