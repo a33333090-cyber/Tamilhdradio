@@ -416,5 +416,6 @@ loadStations();
 </script>
 <script>if(!location.search.includes('admin=1')){let h=()=>document.querySelectorAll('button').forEach(b=>{if(b.textContent.includes(String.fromCodePoint(128465)))b.style.display='none'});new MutationObserver(h).observe(document.body,{childList:true,subtree:true});h()}</script>
   <script>cats.popular[1]=()=>['suryan chennai','hello fm','big fm','radio city','mirchi','rainbow','vividh','kodai','suryan','shakthi','thendral','thenral','national service','yaazh','yaal fm','pirai','gilli','89.4','oli 96','minnal'].map(k=>stations.find(s=>has(s,[k])&&!hidden.includes(s.url_resolved))).filter((s,i,a)=>s&&a.indexOf(s)==i);draw();</script>
+<script>['Suryan FM 93.5 Chennai','Hello FM 106.4','Big FM Tamil'].forEach(n=>fetch('https://all.api.radio-browser.info/json/stations/byname/'+encodeURIComponent(n)).then(r=>r.json()).then(d=>{let s=d.find(x=>x.url_resolved.startsWith('https'));if(s&&!stations.some(x=>x.url_resolved==s.url_resolved)){stations.unshift(s);draw()}}));</script>
 </body>
 </html>
