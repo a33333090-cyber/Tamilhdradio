@@ -414,5 +414,6 @@ stations=[];draw();
 }
 loadStations();
 </script>
+<script>if(!location.search.includes('admin=1')){let h=()=>document.querySelectorAll('button').forEach(b=>{if(b.textContent.includes(String.fromCodePoint(128465)))b.style.display='none'});new MutationObserver(h).observe(document.body,{childList:true,subtree:true});h()}</script>
 </body>
 </html>
