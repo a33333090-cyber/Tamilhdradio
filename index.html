@@ -408,11 +408,12 @@ let r=await fetch(srv+'/json/stations/search?language=tamil&hidebroken=true&orde
 let data=await r.json();
 stations=data.filter(s=>s.url_resolved.startsWith('https'));
 draw();retu
+}catch(e){}
 }
 stations=[];draw();
 }
 loadStations();
 </script>
-<script>view='popular';window.hd=[];cats.popular[1]=()=>hd.filter(Boolean);fetch('https://all.api.radio-browser.info/json/stations/search?language=tamil&hidebroken=true&order=clickcount&reverse=true&limit=500').then(r=>r.json()).then(d=>{let k=['hello','live sn','mirchi','city 91','big fm','rainbow','gold','vividh','kodai','shakthi','minnal','89.4','lankasri','sooriyan','oli','thendral','slbc','star','athavan','polimer','puthiya','thanthi','news 7'];hd=k.map(w=>d.find(x=>x.url_resolved.startsWith('https')&&x.bitrate<=320&&x.name.toLowerCase().includes(w)));draw()});draw();</script>
+<script>view='popular';window.hd=[];cats.popular[1]=()=>hd.filter(Boolean);[['Hello FM 106.4','hello'],['Radio Live SN','live'],['Radio Mirchi 98.3 Chennai','mirchi'],['Radio City 91.1 Chennai','city'],['BIG FM 92.7','big'],['Rainbow','rainbow'],['FM Gold 100.1','gold'],['Vividh','vividh'],['Kodai FM','kodai'],['Shakthi','shakthi'],['Minnal','minnal'],['89.4 Tamil','89.4'],['Lankasri','lanka'],['Sooriyan','sooriyan'],['Oli 96.8','oli'],['Thendral','thendral'],['SLBC Tamil','slbc'],['Star FM','star'],['Athavan','athavan'],['Polimer News','polimer'],['Puthiya Thalaimurai','puthiya'],['Thanthi TV','thanthi'],['News 7 Tamil','news 7']].forEach((p,i)=>fetch('https://all.api.radio-browser.info/json/stations/byname/'+encodeURIComponent(p[0])).then(r=>r.json()).then(d=>{let s=d.filter(x=>x.url_resolved.startsWith('https')&&x.bitrate<=320&&x.language.toLowerCase().includes('tamil')&&x.name.toLowerCase().includes(p[1])).sort((a,b)=>b.bitrate-a.bitrate)[0];if(s){hd[i]=s;draw()}}));draw();</script>
 </body>
 </html>
