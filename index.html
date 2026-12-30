@@ -466,14 +466,14 @@ if(s&&!hd[p[1]]){hd[p[1]]=s;draw()}})});
 draw();
 </script>
 <script>
+window.cp=[];let oc=cats.composer[1];
+cats.composer[1]=()=>oc().concat(cp);
+if(cats.world){let ow=cats.world[1];cats.world[1]=()=>ow().concat(cp.filter(s=>/yaazhisai/i.test(s.name)))}
 ['ilaiyaraaja','ilayaraja','a r rahman','yuvan shankar','anirudh','harris jayaraj','vidyasagar','ms viswanathan','yaazhisai'].forEach(n=>{
 fetch('https://de1.api.radio-browser.info/json/stations/byname/'+encodeURIComponent(n))
 .then(r=>r.json()).then(d=>{
 d.forEach(s=>{
-if(s.url_resolved&&!stations.some(x=>x.url_resolved==s.url_resolved)){
-s.tags=(s.tags||'')+' ilaiyaraaja rahman composer';
-if(/yaazhisai/i.test(s.name))s.country='Sri Lanka';
-stations.push(s)}});
+if(s.url_resolved&&!cp.some(x=>x.url_resolved==s.url_resolved))cp.push(s)});
 draw()})});
 </script>
 </body>
