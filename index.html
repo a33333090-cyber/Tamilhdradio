@@ -435,5 +435,16 @@ let f=d.filter(x=>(p[1]=='*'||(p[1]?x.country==p[1]:
 if(f[0])hd[i]=f[0];draw()})});
 draw();
 </script>
+<script>
+[['sn fm tamil',2],['radio mirchi chennai',3],
+['fm rainbow chennai',6],['vividh bharathi tamil',8]]
+.forEach(p=>{
+fetch('https://de1.api.radio-browser.info/json/stations/byname/'+encodeURIComponent(p[0]))
+.then(r=>r.json()).then(d=>{
+let s=d.filter(x=>x.country=='India'
+&&!/(filmy|kannada|telugu|hindi|malayalam)/.test(x.name.toLowerCase()))
+.sort((a,b)=>(b.url_resolved.startsWith('https')-a.url_resolved.startsWith('https'))||b.clickcount-a.clickcount)[0];
+if(s){hd[p[1]]=s;draw()}})});
+</script>
 </body>
 </html>
