@@ -475,7 +475,7 @@ if(cats.world){let ow=cats.world[1];cats.world[1]=()=>ow().concat(cp.filter(s=>/
 fetch('https://de1.api.radio-browser.info/json/stations/search?hidebroken=true&name='+encodeURIComponent(n))
 .then(r=>r.json()).then(d=>{
 d.forEach(s=>{
-if(s.url_resolved&&!cp.some(x=>x.url_resolved==s.url_resolved))cp.push(s)});
+if(s.url_resolved&&!cp.some(x=>x.url_resolved==s.url_resolved)){cp.push(s);let i=hidden.indexOf(s.url_resolved);if(i>=0)hidden.splice(i,1)}});
 draw()})});
 </script>
 </body>
