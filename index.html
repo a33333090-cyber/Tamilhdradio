@@ -469,13 +469,13 @@ draw();
 window.cp=[];let oc=cats.composer[1];
 if(localStorage.view&&cats[localStorage.view])view=localStorage.view;
 let od=draw;draw=function(){localStorage.view=view;od()};
-cats.composer[1]=()=>cp;
+cats.composer.t='கலெக்ஷன்';cats.composer[0]='கலெக்ஷன்';cats.composer[1]=()=>cp;
 if(cats.world){let ow=cats.world[1];cats.world[1]=()=>ow().concat(cp.filter(s=>/yaazhisai/i.test(s.name)))}
 ['ilayaraja','ar rahman','harris jayaraj','yuvan','anirudh','d imman','spb','s janaki','chitra','yesudas','hariharan','vijay','ajith','kamal','rajinikanth','vairamuthu','kannadasan','deva','vidyasagar','santhosh narayanan','gv prakash','yaazhisai'].forEach(n=>{
 fetch('https://all.api.radio-browser.info/json/stations/search?name='+encodeURIComponent(n)+'&hidebroken=false&limit=50')
 .then(r=>r.json()).then(d=>{
 d.forEach(s=>{
-if((s.url_resolved||s.url)&&!cp.some(x=>x.url_resolved==(s.url_resolved||s.url))){s.url_resolved=s.url_resolved||s.url;cp.push(s);let i=hidden.indexOf(s.url_resolved);if(i>=0)hidden.splice(i,1)}
+if(s.country=='India'&&!/vijaya/i.test(s.name)&&(
 draw()})});
 });
 </script>
