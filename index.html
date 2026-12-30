@@ -472,7 +472,7 @@ let od=draw;draw=function(){localStorage.view=view;od()};
 cats.composer[1]=()=>oc().concat(cp);
 if(cats.world){let ow=cats.world[1];cats.world[1]=()=>ow().concat(cp.filter(s=>/yaazhisai/i.test(s.name)))}
 ['ilayaraja','ar rahman','harris jayaraj','yuvan','anirudh','d imman','spb','s janaki','chitra','yesudas','hariharan','vijay','ajith','kamal','rajinikanth','vairamuthu','kannadasan','deva','vidyasagar','santhosh narayanan','gv prakash','yaazhisai'].forEach(n=>{
-fetch('https://de1.api.radio-browser.info/json/stations/byname/'+encodeURIComponent(n)+'?hidebroken=false')
+fetch('https://de1.api.radio-browser.info/json/stations/search?name='+encodeURIComponent(n)+'&hidebroken=false&limit=50')
 .then(r=>r.json()).then(d=>{
 d.forEach(s=>{
 if(s.url_resolved&&!cp.some(x=>x.url_resolved==s.url_resolved)){cp.push(s);let i=hidden.indexOf(s.url_resolved);if(i>=0)hidden.splice(i,1)}});
