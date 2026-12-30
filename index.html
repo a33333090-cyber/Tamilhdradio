@@ -452,8 +452,8 @@ if(s){hd[p[1]]=s;draw()}})});
 hd[14]={name:'Athavan FM 95.3',country:'Sri Lanka',url_resolved:'https://stream.zeno.fm/ngpcnj4t56gvv',favicon:''};
 hd[28]={name:'Tamil FM 99.5',country:'Sri Lanka',url_resolved:'https://shaincast.caster.fm:47814/listen.mp3',favicon:''};
 hd[29]={name:'Cir FM',country:'Sri Lanka',url_resolved:'https://220.247.234.207:8000/cirstream',favicon:''};
-[['yaazh',17,/yaazh|yaal/],
-['pirai',18,/slbc pirai|pirai fm/],
+if(hd[17]&&/yaazhisai/i.test(hd[17].name))delete hd[17];
+[['pirai',18,/slbc pirai|pirai fm/],
 ['89.4',20,/89\.4.*tamil|tamil.*89\.4/],
 ['gilli',21,/gilli/],['varnam',23,/varnam/],
 ['polimer',24,/polimer/],['puthiya',25,/puthiya/],
@@ -464,6 +464,20 @@ let s=d.filter(x=>p[2].test(x.name.toLowerCase()))
 .sort((a,b)=>b.clickcount-a.clickcount)[0];
 if(s&&!hd[p[1]]){hd[p[1]]=s;draw()}})});
 draw();
+</script>
+<script>
+let cp=document.createElement('div');
+cp.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px';
+document.body.appendChild(cp);
+['ilaiyaraaja','a r rahman','rahman','yuvan','anirudh','harris jayaraj','devi sri prasad','ms viswanathan'].forEach(n=>{
+fetch('https://de1.api.radio-browser.info/json/stations/byname/'+encodeURIComponent(n))
+.then(r=>r.json()).then(d=>{
+d.filter(s=>s.url_resolved).slice(0,20).forEach(s=>{
+let b=document.createElement('button');
+b.textContent=s.name;
+b.style.cssText='padding:15px;border-radius:10px';
+b.onclick=()=>{window._a=window._a||new Audio();_a.src=s.url_resolved;_a.play()};
+cp.appendChild(b)})})});
 </script>
 </body>
 </html>
