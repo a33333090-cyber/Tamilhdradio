@@ -449,11 +449,12 @@ let s=d.filter(x=>x.country=='India'
 if(s){hd[p[1]]=s;draw()}})});
 </script>
 <script>
-if(hd[14]&&hd[14].country=='United Kingdom')delete hd[14];
+if(hd[14]&&/united kingdom/i.test(hd[14].country))delete hd[14];
 if(hd[17]&&hd[17].country=='Nepal')delete hd[17];
 if(hd[20]&&hd[20].country=='Armenia')delete hd[20];
 [['athavan',14,/athavan/],
 ['yaal',17,/yaal fm|slbc yaal/],
+['pirai',18,/slbc pirai|pirai fm/],
 ['tamil',20,/89\.4.*tamil|tamil.*89\.4/],
 ['gilli',21,/gilli/],['varnam',23,/varnam/],
 ['polimer',24,/polimer/],['puthiya',25,/puthiya/],
@@ -461,7 +462,7 @@ if(hd[20]&&hd[20].country=='Armenia')delete hd[20];
 fetch('https://de1.api.radio-browser.info/json/stations/byname/'+p[0])
 .then(r=>r.json()).then(d=>{
 let s=d.filter(x=>p[2].test(x.name.toLowerCase())
-&&x.country!='United Kingdom')
+&&!/united kingdom/i.test(x.country))
 .sort((a,b)=>((b.country=='Sri Lanka')-(a.country=='Sri Lanka'))
 ||(b.url_resolved.startsWith('https')-a.url_resolved.startsWith('https'))
 ||b.clickcount-a.clickcount)[0];
