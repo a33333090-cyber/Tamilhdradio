@@ -449,18 +449,18 @@ let s=d.filter(x=>x.country=='India'
 if(s){hd[p[1]]=s;draw()}})});
 </script>
 <script>
-if(hd[2]&&/sneh/i.test(hd[2].name))delete hd[2];
-[['athavan fm',14],['slbc thendral',16],
-['yaal fm',17],['pirai',18],
-['tamil 89',20],['gilli fm',21],
-['varnam fm',23],['polimer',24],
-['puthiya',25],['thanthi',26],
-['news7',27],['sn fm tamil',2]].forEach(p=>{
+if(hd[18]&&hd[18].country=='Bolivia')delete hd[18];
+[['athavan radio',14],['slbc yaal',17],
+['slbc pirai',18],['89.4 tamil',20],
+['radio gilli',21],['star tamil',23],
+['varnam',23],['polimer news',24],
+['puthiyathalaimurai',25],['thanthi tv',26],
+['news7 tamil',27],['s n fm',2]].forEach(p=>{
 fetch('https://de1.api.radio-browser.info/json/stations/search?name='+
 encodeURIComponent(p[0])+'&order=clickcount&reverse=true&limit=20')
 .then(r=>r.json()).then(d=>{
 let s=d.find(x=>x.url_resolved.startsWith('https')
-&&!/(bhojpuri|hindi|telugu|kannada|malayalam)/i.test(x.name+x.language));
+&&['India','Sri Lanka','Singapore','Malaysia','United Arab Emirates','United Kingdom',''].includes(x.country));
 if(s){hd[p[1]]=s;draw()}})});
 draw();
 </script>
