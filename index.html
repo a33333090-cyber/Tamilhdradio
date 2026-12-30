@@ -475,7 +475,7 @@ if(cats.world){let ow=cats.world[1];cats.world[1]=()=>ow().concat(cp.filter(s=>/
 fetch('https://all.api.radio-browser.info/json/stations/search?name='+encodeURIComponent(n)+'&hidebroken=false&limit=50')
 .then(r=>r.json()).then(d=>{
 d.forEach(s=>{
-if(s.country=='India'&&!/vijaya/i.test(s.name)&&(
+s.country=='India'&&
 draw()})});
 });
 </script>
