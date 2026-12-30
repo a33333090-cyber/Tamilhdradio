@@ -414,6 +414,53 @@ stations=[];draw();
 }
 loadStations();
 </script>
-<script>view='popular';window.hd=[];window.uk=null;cats.popular[1]=()=>hd.filter(Boolean);let wc=cats.world||cats.global;if(wc){let on=wc[1];wc[1]=()=>[...on(),uk].filter(Boolean)}let k=[['hello fm'],['suryan'],['sn fm'],['mirchi'],['city 91'],['big fm tamil'],['rainbow chennai','*'],['gold chennai'],['vividh'],['kodai'],['shakthi'],['minnal'],['lankasri'],['sooriyan'],['athavan','*'],['vasantham'],['thendral','Sri Lanka'],['yaal','Sri Lanka'],['pirei','Sri Lanka'],['oli 96'],['89.4 tamil','*'],['gilli','*'],['slbc tamil'],['varnam'],['polimer'],['puthiya'],['thanthi'],['news 7']];k.forEach((p,i)=>fetch('https://de1.api.radio-browser.info/json/stations/byname/'+encodeURIComponent(p[0])).then(r=>r.json()).then(d=>{let f=d.filter(x=>(p[1]=='*'||(p[1]?x.country==p[1]:['India','Sri Lanka','Singapore','Malaysia','United Arab Emirates','The United Kingdom Of Great Britain And Northern Ireland','United Kingdom',''].includes(x.country)))&&!/(hyderabad|delhi|telugu|vijayawada|bangalore|bengaluru|mumbai|kolkata|pune|kochi|mysore)/.test(x.name.toLowerCase())).sort((a,b)=>(b.url_resolved.startsWith('https')-a.url_resolved.startsWith('https'))||b.clickcount-a.clickcount);if(p[0]=='athavan'){hd[i]=f.find(x=>x.country=='Sri Lanka')||f[0];uk=f.find(x=>x.country.includes('United Kingdom'))||null}else if(f[0])hd[i]=f[0];draw()}));draw();</script>
+<script>
+view='popular';window.hd=[];window.uk=null;
+window.air=[];window.wd=[];window.bk=[];window.cp=[];
+cats.popular[1]=()=>hd.filter(Boolean);
+Object.keys(cats).forEach(n=>{
+if(/world|global/.test(n))cats[n][1]=()=>wd.filter(Boolean);
+if(/bhakti|devot|spirit/.test(n))cats[n][1]=()=>bk.filter(Boolean);
+if(/composer|music|isai/.test(n))cats[n][1]=()=>cp.filter(Boolean)});
+let ac=cats.air||cats.AIR;
+if(ac)ac[1]=()=>air.filter(Boolean);
+let k=[['hello fm'],['suryan'],['sn fm'],['mirchi'],
+['city 91'],['big fm tamil'],['rainbow chennai','*'],
+['gold chennai'],['vividh'],['kodai'],['shakthi'],
+['minnal'],['lankasri'],['sooriyan'],['athavan','*'],
+['vasantham'],['thendral','Sri Lanka'],
+['yaal','Sri Lanka'],['pirei','Sri Lanka'],['oli 96'],
+['89.4 tamil','*'],['gilli','*'],['slbc tamil'],
+['varnam'],['polimer'],['puthiya'],['thanthi'],['news 7']];
+k.forEach((p,i)=>fetch('https://de1.api.radio-browser.info/json/stations/byname/'+encodeURIComponent(p[0]))
+.then(r=>r.json()).then(d=>{
+let f=d.filter(x=>(p[1]=='*'||(p[1]?x.country==p[1]:
+['India','Sri Lanka','Singapore','Malaysia','United Arab Emirates','The United Kingdom Of Great Britain And Northern Ireland','United Kingdom',''].includes(x.country)))
+&&!/(hyderabad|delhi|telugu|vijayawada|bangalore|bengaluru|mumbai|kolkata|pune|kochi|mysore)/.test(x.name.toLowerCase()))
+.sort((a,b)=>(b.url_resolved.startsWith('https')-a.url_resolved.startsWith('https'))||b.clickcount-a.clickcount);
+if(p[0]=='athavan'){hd[i]=f.find(x=>x.country=='Sri Lanka')||f[0];
+uk=f.find(x=>x.country.includes('United Kingdom'));
+if(uk&&!wd.some(x=>x.stationuuid==uk.stationuuid))wd.unshift(uk)}
+else if(f[0])hd[i]=f[0];draw()}));
+['air chennai','rainbow chennai','gold chennai',
+'vividh bharathi chennai','air coimbatore','air madurai',
+'air trichy','air tirunelveli','air puducherry','air karaikal',
+'air kodaikanal','air ooty','air salem','air thanjavur',
+'air nagercoil','air tuticorin','chennai a','trichy a',
+'madurai a','coimbatore a','tirunelveli a','puducherry a']
+.forEach((w,i)=>fetch('https://de1.api.radio-browser.info/json/stations/byname/'+encodeURIComponent(w))
+.then(r=>r.json()).then(d=>{
+let s=d.filter(x=>x.country=='India')
+.sort((a,b)=>(b.url_resolved.startsWith('https')-a.url_resolved.startsWith('https'))||b.clickcount-a.clickcount)[0];
+if(s&&!air.some(x=>x&&x.stationuuid==s.stationuuid)){air[i]=s;draw()}}));
+fetch('https://de1.api.radio-browser.info/json/stations/search?language=tamil&hidebroken=true&order=clickcount&reverse=true&limit=500')
+.then(r=>r.json()).then(d=>{
+d=d.filter(x=>x.url_resolved.startsWith('https'));
+wd.push(...d.filter(x=>!['India','Sri Lanka',''].includes(x.country)));
+bk.push(...d.filter(x=>/(bhakti|devot|murugan|sivan|shiva|amman|vinayagar|ayyappan|perumal|christian|yesu|jesus|islam|quran|spiritual|hindu)/.test((x.name+' '+x.tags).toLowerCase())));
+cp.push(...d.filter(x=>/(ilaiyaraaja|ilayaraja|rahman|yuvan|harris|anirudh|deva|viswanathan|vidyasagar|d imman|gv prakash)/.test(x.name.toLowerCase())));
+draw()});
+draw();
+</script>
 </body>
 </html>
