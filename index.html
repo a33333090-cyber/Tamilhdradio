@@ -472,7 +472,7 @@ let od=draw;draw=function(){localStorage.view=view;od()};
 cats.composer[1]=()=>oc().concat(cp);
 if(cats.world){let ow=cats.world[1];cats.world[1]=()=>ow().concat(cp.filter(s=>/yaazhisai/i.test(s.name)))}
 ['ilayaraja','ilaiyaraaja','isaignani','ilaya ragam','endrendrum ilayaraja','rajavin raagangal','a r rahman','yuvan','anirudh','harris jayaraj','vidyasagar','yaazhisai'].forEach(n=>{
-fetch('https://de1.api.radio-browser.info/json/stations/byname/'+encodeURIComponent(n))
+fetch('https://de1.api.radio-browser.info/json/stations/search?hidebroken=true&name='+encodeURIComponent(n))
 .then(r=>r.json()).then(d=>{
 d.forEach(s=>{
 if(s.url_resolved&&!cp.some(x=>x.url_resolved==s.url_resolved))cp.push(s)});
