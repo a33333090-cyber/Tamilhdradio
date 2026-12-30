@@ -81,7 +81,7 @@ audio{display:none}
 <div class="chips">
 <button data-view="all">📻 எல்லாம்</button>
 <button data-view="popular">🔥 பிரபலம்</button>
-<button data-view="composer">🎼 இசையமைப்பாளர்</button>
+<button data-view="composer">கலெக்ஷன்</button>
 <button data-view="devotional">🙏 பக்தி</button>
 <button data-view="air">📡 AIR</button>
 <button data-view="world">🌍 உலகம்</button>
@@ -349,7 +349,7 @@ return d[b.length][a.length];
 }
 const cats={
 popular:['🔥 பிரபலமானவை',()=>stations.slice(0,20)],
-composer:['🎼 இசையமைப்பாளர் / பாடகர்கள்',()=>stations.filter(s=>has(s,['ilaiyaraaja','ilayaraja','rahman','spb','balasubrahmanyam','yesudas','anirudh','yuvan','harris','vidyasagar','deva','viswanathan','sid sriram']))],
+composer:{t:'கலெக்ஷன்',k:['ilayaraja','ilaiyaraaja','rahman','harris','yuvan','anirudh','imman','spb','janaki','chitra','yesudas','hariharan','deva','vidyasagar','santhosh','prakash','vijay','ajith','kamal','rajini','vairamuthu','kannadasan']},
 devotional:['🙏 பக்தி',()=>stations.filter(s=>has(s,['bhakthi','bhakti','devotional','temple','kovil','murugan','vinayagar','ayyappan','jesus','christian','islam','muslim','quran','hindu','spiritual','sivan','amman','perumal']))],
 air:['📡 AIR வானொலிகள்',()=>stations.filter(s=>has(s,['air ','air-','all india','akashvani','rainbow','vividh']))],
 world:['🌍 உலக வானொலிகள்',()=>stations.filter(s=>s.country&&s.country!=='India')]
@@ -471,7 +471,7 @@ if(localStorage.view&&cats[localStorage.view])view=localStorage.view;
 let od=draw;draw=function(){localStorage.view=view;od()};
 cats.composer[1]=()=>oc().concat(cp);
 if(cats.world){let ow=cats.world[1];cats.world[1]=()=>ow().concat(cp.filter(s=>/yaazhisai/i.test(s.name)))}
-['ilayaraja','ilaiyaraaja','isaignani','ilaya ragam','endrendrum ilayaraja','rajavin raagangal','a r rahman','yuvan','anirudh','harris jayaraj','vidyasagar','yaazhisai'].forEach(n=>{
+['ilayaraja','ar rahman','harris jayaraj','yuvan','anirudh','d imman','spb','s janaki','chitra','yesudas','hariharan','vijay','ajith','kamal','rajinikanth','vairamuthu','kannadasan','deva','vidyasagar','santhosh narayanan','gv prakash','yaazhisai'].forEach(n=>{
 fetch('https://de1.api.radio-browser.info/json/stations/byname/'+encodeURIComponent(n)+'?hidebroken=false')
 .then(r=>r.json()).then(d=>{
 d.forEach(s=>{
