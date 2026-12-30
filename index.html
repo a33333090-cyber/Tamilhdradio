@@ -450,14 +450,14 @@ if(s){hd[p[1]]=s;draw()}})});
 </script>
 <script>
 [['athavan',14],['yaal',17],
-['pirai',18],['89.4',20],
-['gilli',21],['varnam',23],
-['polimer',24],['puthiya',25],
-['thanthi',26],['news7',27]].forEach(p=>{
+['89.4',20],['gilli',21],
+['varnam',23],['polimer',24],
+['puthiya',25],['thanthi',26],
+['news7',27]].forEach(p=>{
 fetch('https://de1.api.radio-browser.info/json/stations/byname/'+p[0])
 .then(r=>r.json()).then(d=>{
-let s=d.filter(x=>['India','Sri Lanka','Singapore','Malaysia','United Arab Emirates',''].includes(x.country))
-.sort((a,b)=>b.clickcount-a.clickcount)[0];
+let s=d.filter(x=>!/(bhojpuri|bolivia|hindi|telugu|kannada|malayalam|spanish)/i.test(x.name+x.country+x.language))
+.sort((a,b)=>(b.url_resolved.startsWith('https')-a.url_resolved.startsWith('https'))||b.clickcount-a.clickcount)[0];
 if(s){hd[p[1]]=s;draw()}})});
 </script>
 </body>
