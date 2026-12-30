@@ -449,24 +449,20 @@ let s=d.filter(x=>x.country=='India'
 if(s){hd[p[1]]=s;draw()}})});
 </script>
 <script>
-if(hd[14]&&/united kingdom/i.test(hd[14].country))delete hd[14];
-if(hd[17]&&hd[17].country=='Nepal')delete hd[17];
-if(hd[20]&&hd[20].country=='Armenia')delete hd[20];
-[['athavan',14,/athavan/],
-['yaal',17,/yaal fm|slbc yaal/],
+hd[14]={name:'Athavan FM 95.3',country:'Sri Lanka',url_resolved:'https://stream.zeno.fm/ngpcnj4t56gvv',favicon:''};
+hd[28]={name:'Tamil FM 99.5',country:'Sri Lanka',url_resolved:'https://shaincast.caster.fm:47814/listen.mp3',favicon:''};
+hd[29]={name:'Cir FM',country:'Sri Lanka',url_resolved:'https://220.247.234.207:8000/cirstream',favicon:''};
+[['yaazh',17,/yaazh|yaal/],
 ['pirai',18,/slbc pirai|pirai fm/],
-['tamil',20,/89\.4.*tamil|tamil.*89\.4/],
+['89.4',20,/89\.4.*tamil|tamil.*89\.4/],
 ['gilli',21,/gilli/],['varnam',23,/varnam/],
 ['polimer',24,/polimer/],['puthiya',25,/puthiya/],
 ['thanthi',26,/thanthi/],['news7',27,/news ?7/]].forEach(p=>{
 fetch('https://de1.api.radio-browser.info/json/stations/byname/'+p[0])
 .then(r=>r.json()).then(d=>{
-let s=d.filter(x=>p[2].test(x.name.toLowerCase())
-&&!/united kingdom/i.test(x.country))
-.sort((a,b)=>((b.country=='Sri Lanka')-(a.country=='Sri Lanka'))
-||(b.url_resolved.startsWith('https')-a.url_resolved.startsWith('https'))
-||b.clickcount-a.clickcount)[0];
-if(s){hd[p[1]]=s;draw()}})});
+let s=d.filter(x=>p[2].test(x.name.toLowerCase()))
+.sort((a,b)=>b.clickcount-a.clickcount)[0];
+if(s&&!hd[p[1]]){hd[p[1]]=s;draw()}})});
 draw();
 </script>
 </body>
