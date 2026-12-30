@@ -477,6 +477,7 @@ fetch('https://de1.api.radio-browser.info/json/stations/byname/'+encodeURICompon
 d.forEach(s=>{
 if(s.url_resolved&&!cp.some(x=>x.url_resolved==s.url_resolved)){cp.push(s);let i=hidden.indexOf(s.url_resolved);if(i>=0)hidden.splice(i,1)}});
 draw()})});
+});
 </script>
 </body>
 </html>
