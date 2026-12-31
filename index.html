@@ -469,7 +469,8 @@ draw();
 window.cp=[];
 cats.composer.t='கலெக்ஷன்';
 cats.composer[1]=()=>cp;
-let qs=['ilaiyaraja','ar rahman','spb','s janaki','chitra','yesudas','hariharan','un... [truncated 595 chars]
+let qs=['ilaiyaraja','rahman','spb','janaki','chitra','yesudas'];
+qs.forEach(q=>{fetch('https://all.api.radio-browser.info/json/stations/search?name='+q+'&limit=50').then(r=>r.json()).then(d=>{d.forEach(s=>{if(!cp.some(x=>x.stationuuid==s.stationuuid))cp.push(s)});draw()}).catch(()=>{})});
 </script>
 </body>
 </html>
