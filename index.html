@@ -477,6 +477,7 @@ qs.forEach(q=>{fetch('https://all.api.radio-browser.info/json/stations/search?na
 fetch('https://all.api.radio-browser.info/json/stations/bylanguage/tamil?limit=500').then(r=>r.json()).then(d=>{d.forEach(s=>{if(/raja|rahman|spb|janaki|chitra|yesudas|hariharan|sujatha|anirudh|yuvan|harris|deva|vidyasagar|imman|mano|shreya/i.test(s.name)&&!cp.some(x=>x.stationuuid==s.stationuuid))cp.push(s)});draw()});
 setTimeout(()=>{cp=cp.filter(s=>!/telugu|vijay fm/i.test(s.name));draw()},4000);
 fetch('https://all.api.radio-browser.info/json/stations/search?language=tamil&limit=500').then(r=>r.json()).then(d=>{d.forEach(s=>{if(/vijay|ajith|rajini|kamal|sivaji|kannadasan|unnikrishnan|sid sriram|dhanush|simbu/i.test(s.name)&&!cp.some(x=>x.stationuuid==s.stationuuid))cp.push(s)});draw()});
+fetch('https://all.api.radio-browser.info/json/stations/search?language=tamil&limit=500').then(r=>r.json()).then(d=>{d.forEach(s=>{if(/susheela|eswari|jency|vasudevan|swarnalatha|anuradha|minmini|mahadevan|tms|mgr/i.test(s.name)&&!cp.some(x=>x.stationuuid==s.stationuuid))cp.push(s)});draw()});
 </script>
 </body>
 </html>
