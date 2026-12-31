@@ -474,6 +474,7 @@ qs.forEach(q=>{fetch('https://all.api.radio-browser.info/json/stations/search?na
 ['isaignani','ilayamaan','raja melody','ilayaragam'].forEach(q=>{fetch('https://all.api.radio-browser.info/json/stations/search?name='+q).then(r=>r.json()).then(d=>{d.forEach(s=>{if(!cp.some(x=>x.stationuuid==s.stationuuid))cp.push(s)});draw()})});
 ['rahmaniyam','balasubrahmanyam','swarnalatha','malaysia vasudevan'].forEach(q=>{fetch('https://all.api.radio-browser.info/json/stations/search?name='+q).then(r=>r.json()).then(d=>{d.forEach(s=>{if(!cp.some(x=>x.stationuuid==s.stationuuid))cp.push(s)});draw()})});
 ['anirudh radio','yuvan radio','harris jayaraj','deva radio'].forEach(q=>{fetch('https://all.api.radio-browser.info/json/stations/search?name='+q).then(r=>r.json()).then(d=>{d.forEach(s=>{if(!cp.some(x=>x.stationuuid==s.stationuuid))cp.push(s)});draw()})});
+cp.push({name:'TEST RADIO',url_resolved:'',stationuuid:'t1'});draw();
 </script>
 </body>
 </html>
