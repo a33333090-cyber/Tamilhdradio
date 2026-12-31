@@ -471,6 +471,8 @@ cats.composer[0]='கலெக்ஷன்';
 cats.composer[1]=()=>cp;
 let qs=['ilaiyaraja','ar rahman','spb radio','s janaki','ks chitra','yesudas','hariharan','sujatha'];
 qs.forEach(q=>{fetch('https://all.api.radio-browser.info/json/stations/search?name='+q+'&limit=500').then(r=>r.json()).then(d=>{d.forEach(s=>{if(/ilaiya|rahman|spb|janaki|chitra|yesudas|hariharan|sujatha/i.test(s.name)&&!cp.some(x=>x.stationuuid==s.stationuuid))cp.push(s)});draw()}).catch(()=>{})});
+['isaignani','ilayamaan','raja melody','ilayaragam'].forEach(q=>{fetch('https://all.api.radio-browser.info/json/stations/search?name='+q).then(r=>r.json()).then(d=>{d.forEach(s=>{if(!cp.some(x=>x.stationuuid==s.stationuuid))cp.push(s)});draw()})});
+['rahmaniyam','balasubrahmanyam','swarnalatha','malaysia vasudevan'].forEach(q=>{fetch('https://all.api.radio-browser.info/json/stations/search?name='+q).then(r=>r.json()).then(d=>{d.forEach(s=>{if(!cp.some(x=>x.stationuuid==s.stationuuid))cp.push(s)});draw()})});
 </script>
 </body>
 </html>
