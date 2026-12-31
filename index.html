@@ -472,7 +472,7 @@ let od=draw;draw=function(){localStorage.view=view;od()};
 cats.composer.t='கலெக்ஷன்';cats.composer[0]='கலெக்ஷன்';cats.composer[1]=()=>cp;
 if(cats.world){let ow=cats.world[1];cats.world[1]=()=>ow().concat(cp.filter(s=>/yaazhisai/i.test(s.name)))}
 let qs=['ilayaraja','ar rahman','harris jayaraj','yuvan','anirudh','d imman','spb','s janaki','chitra','yesudas','hariharan','vijay','ajith','kamal','rajinikanth','vairamuthu','kannadasan','deva','vidyasagar','santhosh narayanan','gv prakash','yaazhisai'];
-qs.forEach(q=>{fetch('https://de1.api.radio-browser.info/json/stations/search?name='+encodeURIComponent(q)+'&hidebroken=false&limit=50').then(r=>r.json()).then(a=>{a.forEach(s=>{
+qs.forEach(q=>{fetch('https://all.api.radio-browser.info/json/stations/search?name='+encodeURIComponent(q)+'&hidebroken=false&limit=50').then(r=>r.json()).then(a=>{a.forEach(s=>{
 .then(r=>r.json()).then(d=>{
 d.forEach(s=>{
 if(/(ilaiya|rahman|chitra|spb|deva|harris|yuvan|anirudh|vijay antony|iman|vidyasagar|ghibran|santhosh)/i.test(s.name)&&!/telugu|malayalam|chitral|chitradurga/i.test(s.name)&&(s.url_resolved||s.url)&&!cp.some(x=>x.url_resolved==(s.url_resolved||s.url))){s.url_resolved=s.url_resolved||s.url;cp.push(s)}
