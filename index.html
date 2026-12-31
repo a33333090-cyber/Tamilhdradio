@@ -467,10 +467,10 @@ draw();
 </script>
 <script>
 window.cp=[];
-cats.composer.t='கலெக்ஷன்';
+cats.composer[0]='கலெக்ஷன்';
 cats.composer[1]=()=>cp;
-let qs=['ilaiyaraja','rahman','spb','janaki','chitra','yesudas'];
-qs.forEach(q=>{fetch('https://all.api.radio-browser.info/json/stations/search?name='+q+'&limit=50').then(r=>r.json()).then(d=>{d.forEach(s=>{if(!cp.some(x=>x.stationuuid==s.stationuuid))cp.push(s)});draw()}).catch(()=>{})});
+let qs=['ilaiyaraja','rahman','spb','janaki','chitra','yesudas','hariharan','unni','shankar','srinivas','mano','sujatha'];
+qs.forEach(q=>{fetch('https://all.api.radio-browser.info/json/stations/search?name='+q+'&limit=500').then(r=>r.json()).then(d=>{d.forEach(s=>{if(!cp.some(x=>x.stationuuid==s.stationuuid))cp.push(s)});draw()}).catch(()=>{})});
 </script>
 </body>
 </html>
