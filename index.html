@@ -475,7 +475,7 @@ if(cats.world){let ow=cats.world[1];cats.world[1]=()=>ow().concat(cp.filter(s=>/
 fetch('https://all.api.radio-browser.info/json/stations/search?name='+encodeURIComponent(n)+'&hidebroken=false&limit=50')
 .then(r=>r.json()).then(d=>{
 d.forEach(s=>{
-if(!/vijaya/i.test(s.name)&&(s.url_resolved||s.url)&&!cp.some(x=>x.url_resolved==(s.url_resolved||s.url))){s.url_resolved=s.url_resolved||s.url;cp.push(s);let i=hidden.indexOf(s.url_resolved);if(i>=0)hidden.splice(i,1)}
+if(s.country=='India'&&/(ilaiya|rahman|chitra|spb|deva|harris|yuvan|anirudh|vijay antony|iman|vidyasagar|ghibran|santhosh)/i.test(s.name)&&!/telugu|malayalam/i.test(s.name)&&(
 draw()})});
 });
 </script>
