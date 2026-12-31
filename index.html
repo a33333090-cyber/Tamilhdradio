@@ -174,7 +174,7 @@ function play(s,list){
 queue=list||stations;cur=queue.indexOf(s);current=s;
 if(document.getElementById('listPage').style.display!=='none')history.pushState({player:true},'');
 let nb=document.getElementById('nowBar');nb.style.display='block';nb.innerHTML='🔴 '+s.name+' <button style="float:right;background:#fff;color:#e50914;border:none;border-radius:50%;width:36px;height:36px;padding:0;margin:-8px 0;font-size:16px;line-height:36px" onclick="event.stopPropagation();document.getElementById(\'playBtn\').click();this.textContent=audio.paused?\'▶\':\'⏸\'">⏸</button>';
-audio.src=s.url_resolved;audio.play();
+if(window._h){window._h.destroy();window._h=null}if(s.url_resolved.includes('.m3u8')){let go=()=>{window._h=new Hls();window._h.loadSource(s.url_resolved);window._h.attachMedia(audio);audio.play()};if(window.Hls)go();else{let sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/hls.js@1';sc.onload=go;document.head.appendChild(sc)}}else{audio.src=s.url_resolved;audio.play()}
 document.getElementById('listPage').style.display='none';
 document.getElementById('playerPage').style.display='block';
 document.getElementById('stationName').textContent=s.name;
