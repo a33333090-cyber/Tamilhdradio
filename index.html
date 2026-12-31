@@ -469,7 +469,7 @@ draw();
 window.cp=[];
 cats.composer[0]='கலெக்ஷன்';
 cats.composer[1]=()=>cp;
-let qs=['ilaiyaraja','rahman','spb','janaki','chitra','yesudas','hariharan','shankar','srinivas','mano','sujatha'];
+let qs=['Ilayaraja HD','Ilayaraja 3D','AR Rahman 3D','SPB Hits','Harris Jayaraj','Mano Hits'];
 qs.forEach(q=>{fetch('https://all.api.radio-browser.info/json/stations/search?name='+q+'&limit=500').then(r=>r.json()).then(d=>{d.forEach(s=>{if(/ilaiya|rahman|spb|janaki|chitra|yesudas|hariharan|sujatha/i.test(s.name)&&!cp.some(x=>x.stationuuid==s.stationuuid))cp.push(s)});draw()}).catch(()=>{})});
 </script>
 </body>
