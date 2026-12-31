@@ -475,7 +475,7 @@ qs.forEach(q=>{fetch('https://all.api.radio-browser.info/json/stations/search?na
 ['rahmaniyam','balasubrahmanyam','swarnalatha','malaysia vasudevan'].forEach(q=>{fetch('https://all.api.radio-browser.info/json/stations/search?name='+q).then(r=>r.json()).then(d=>{d.forEach(s=>{if(!cp.some(x=>x.stationuuid==s.stationuuid))cp.push(s)});draw()})});
 ['anirudh radio','yuvan radio','harris jayaraj','deva radio'].forEach(q=>{fetch('https://all.api.radio-browser.info/json/stations/search?name='+q).then(r=>r.json()).then(d=>{d.forEach(s=>{if(!cp.some(x=>x.stationuuid==s.stationuuid))cp.push(s)});draw()})});
 fetch('https://all.api.radio-browser.info/json/stations/bylanguage/tamil?limit=500').then(r=>r.json()).then(d=>{d.forEach(s=>{if(/raja|rahman|spb|janaki|chitra|yesudas|hariharan|sujatha|anirudh|yuvan|harris|deva|vidyasagar|imman|mano|shreya/i.test(s.name)&&!cp.some(x=>x.stationuuid==s.stationuuid))cp.push(s)});draw()});
-setTimeout(()=>{cp=cp.filter((s,i)=>!/telugu/i.test(s.name)&&cp.findIndex(x=>x.name.toLowerCase().replace(/[^a-z]/g,'')==s.name.toLowerCase().replace(/[^a-z]/g,''))==i);draw()},4000);
+setTimeout(()=>{cp=cp.filter((s,i)=>!/telugu/i.test(s.name)&&cp.findIndex(x=>x.url_resolved==s.url_resolved)==i);draw()},4000);
 </script>
 </body>
 </html>
