@@ -406,7 +406,8 @@ for(let srv of servers){
 try{
 let r=await fetch(srv+'/json/stations/search?language=tamil&hidebroken=true&order=clickcount&reverse=true&limit=500');
 let data=await r.json();
-stations=data.filter(s=>s.url_resolved.startsWith('https'));
+try{let r2=await fetch(srv+'/json/stations/search?name=akashvani&country=India&hidebroken=true&limit=300');let d2=await r2.json();let r3=await fetch(srv+'/json/stations/search?name=air&state=Tamil%20Nadu&hidebroken=true&limit=100');let d3=await r3.json();data=data.concat(d2,d3)}catch(e){}
+stations=[...new Map(data.filter(s=>s.url_resolved.startsWith('https')).map(s=>[s.url_resolved,s])).values()];
 draw();retu
 }catch(e){}
 }
