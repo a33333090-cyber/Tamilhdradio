@@ -352,7 +352,7 @@ popular:['🔥 பிரபலமானவை',()=>stations.slice(0,20)],
 composer:{t:'கலெக்ஷன்',k:['ilayaraja','ilaiyaraaja','rahman','harris','yuvan','anirudh','imman','spb','janaki','chitra','yesudas','hariharan','deva','vidyasagar','santhosh','prakash','vijay','ajith','kamal','rajini','vairamuthu','kannadasan']},
 devotional:['🙏 பக்தி',()=>stations.filter(s=>has(s,['bhakthi','bhakti','devotional','temple','kovil','murugan','vinayagar','ayyappan','jesus','christian','islam','muslim','quran','hindu','spiritual','sivan','amman','perumal']))],
 air:['📻 AIR / FM வானொலி',()=>stations.filter(s=>/air|all india radio|akashvani|vividh|rainbow|fm/i.test(s.name))],
-world:['🌍 உலக வானொலி',()=>stations]
+world:['🌍 உலக வானொலி',()=>stations.filter(s=>(s.language||'').toLowerCase().includes('tamil'))]
 };
 function draw(){
 let q=document.getElementById('search').value.toLowerCase().trim();
