@@ -492,7 +492,7 @@ let qs=[['ilaiyaraja',/ilaiya|isaignani/i],['ar rahman',/rahman/i],['spb radio',
 for(let [q,re] of qs){
 try{
 let d=await (await fetch('https://all.api.radio-browser.info/json/stations/search?name='+encodeURIComponent(q)+'&hidebroken=true&limit=100')).json();
-d.filter(s=>re.test(s.name)&&s.url_resolved.startsWith('https')&&(/tamil/i.test(s.name)||/tamil/i.test(s.language||''))&&!/telugu|malayalam|hindi|kannada|vijay fm/i.test(s.name)).sort((a,b)=>b.votes-a.votes).slice(0,10).forEach(s=>{if(!cp2.some(x=>x.stationuuid==s.stationuuid))cp2.push(s)});
+d.filter(s=>re.test(s.name)&&s.url_resolved.startsWith('https')&&(!/^(70s|80s|90s|2000)/.test(q)||/tamil/i.test(s.name)||/tamil/i.test(s.language||''))&&!/telugu|malayalam|hindi|kannada|vijay fm/i.test(s.name)).sort((a,b)=>b.votes-a.votes).slice(0,10).forEach(s=>{if(!cp2.some(x=>x.stationuuid==s.stationuuid))cp2.push(s)});
 draw();
 }catch(e){}
 }
