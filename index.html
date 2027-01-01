@@ -454,14 +454,14 @@ hd[12]={name:'Athavan FM 95.3',country:'Sri Lanka',url_resolved:'https://stream.
 hd[13]={name:'Tamil FM 99.5',country:'Sri Lanka',url_resolved:'https://shaincast.caster.fm:47814/listen.mp3',favicon:''};
 hd[29]={name:'Cir FM',country:'Sri Lanka',url_resolved:'https://220.247.234.207:8000/cirstream',favicon:''};
 if(hd[16]&&/yaazhisai/i.test(hd[16].name))delete hd[16];
-[['pirai',17,/slbc pirai|pirai fm/],
-['89.4',20,/89\.4.*tamil|tamil.*89\.4/],
+[['thendral',15,/thendral/],['yaal',16,/yaal|yall/], ['pirai',17,/slbc pirai|pirai fm/],
+['89.4',20,/89.4/],
 ['gilli',21,/gilli/],['varnam',24,/varnam/],
 ['polimer',25,/polimer/],['puthiya',26,/puthiya/],
-['thanthi',27,/thanthi/],['news7',28,/news ?7/]].forEach(p=>{
+['thanthi',27,/thanthi/],['news 7',28,/news ?7/]].forEach(p=>{
 fetch('https://de1.api.radio-browser.info/json/stations/byname/'+p[0])
 .then(r=>r.json()).then(d=>{
-let s=d.filter(x=>p[2].test(x.name.toLowerCase()))
+let s=d.filter(x=>p[2].test(x.name.toLowerCase())&&x.url_resolved.startsWith('https')&&x.lastcheckok)
 .sort((a,b)=>b.clickcount-a.clickcount)[0];
 if(s){hd[p[1]]=s;draw()}})});
 draw();
