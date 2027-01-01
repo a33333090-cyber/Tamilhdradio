@@ -349,7 +349,7 @@ return d[b.length][a.length];
 }
 const cats={
 popular:['⭐ பிரபலம்test',()=>{let o=['hello','suryan fm','mirchi','radio city','big fm','rainbow','gold','kodai','vividh','shakthi','sooriyan','vasantham','athavan','tamil fm','thendral','national','pirai','yaal','lankasri','minnal','oli','cir'];let p=o.map(k=>stations.find(s=>s.name.toLowerCase().includes(k))).filter(Boolean);p.forEach((s,i)=>{s.votes=9999-i;s.clickcount=9999-i});return p}],
-composer:['🎼 கலெக்ஷன்',()=>{let k=['ilaiyaraja','rahman','harris','yuvan','anirudh','deva','vidyasagar','iman','spb','janaki','chitra','yesudas','hariharan','rajini','kamal','vijay','ajith','suriya','dhanush','80s','90s','2000'];let r=[];k.forEach(w=>stations.forEach(s=>{if(has(s,[w])&&!r.includes(s))r.push(s)}));return r}],
+composer:['🎼 கலெக்ஷன்',()=>{let k=['ilaiya','rahman','harris','yuvan','anirudh','deva','vidyasagar','iman','spb','janaki','chitra','yesudas','hariharan','rajini','kamal','vijay','ajith','suriya','dhanush','80s','90s','2000'];let r=[];k.forEach(w=>stations.forEach(s=>{if(s.name.toLowerCase().includes(w)&&!r.includes(s))r.push(s)}));return r}],
 devotional:['🙏 பக்தி',()=>stations.filter(s=>has(s,['bhakthi','bhakti','devotional','temple','kovil','murugan','vinayagar','ayyappan','jesus','christian','islam','muslim','quran','hindu','spiritual','sivan','amman','perumal']))],
 air:['📻 AIR வானொலி',()=>stations.filter(s=>((s.language||'').toLowerCase().includes('tamil')||s.state=='Tamil Nadu')&&/akashvani|all india radio|vividh|rainbow|\bair\b/i.test(s.name))],
 world:['🌍 உலக வானொலி',()=>stations.filter(s=>(s.language||'').toLowerCase().includes('tamil'))]
