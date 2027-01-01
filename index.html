@@ -483,5 +483,20 @@ fetch('https://all.api.radio-browser.info/json/stations/search?language=tamil&li
 ['susheela','swarnalatha','vasudevan','mahadevan'].forEach(q=>{fetch('https://all.api.radio-browser.info/json/stations/search?name='+q).then(r=>r.json()).then(d=>{d.forEach(s=>{if(!cp.some(x=>x.stationuuid==s.stationuuid))cp.push(s)});draw()})});
 fetch('https://all.api.radio-browser.info/json/stations/search?language=tamil&order=votes&reverse=true&limit=100').then(r=>r.json()).then(d=>{d.forEach(s=>{if(!cp.some(x=>x.stationuuid==s.stationuuid))cp.push(s)});draw()});
 </script>
+<script>
+window.cp2=[];
+cats.composer[0]='கலெக்ஷன்';
+cats.composer[1]=()=>cp2;
+(async()=>{
+let qs=[['ilaiyaraja',/ilaiya|isaignani/i],['ar rahman',/rahman/i],['spb radio',/spb|balasub/i],['s janaki',/janaki/i],['ks chitra',/chitra/i],['ajith',/ajith/i],['vijay songs',/vijay/i],['kamal',/kamal/i],['rajini',/rajini/i],['70s',/70s/i],['80s',/80s/i],['90s',/90s/i],['2000',/2000/i],['tamil comedy',/comedy|goundamani|vadivelu/i]];
+for(let [q,re] of qs){
+try{
+let d=await (await fetch('https://all.api.radio-browser.info/json/stations/search?name='+encodeURIComponent(q)+'&hidebroken=true&limit=100')).json();
+d.filter(s=>re.test(s.name)&&s.url_resolved.startsWith('https')&&!/telugu|malayalam|hindi|kannada|vijay fm/i.test(s.name)).sort((a,b)=>b.votes-a.votes).forEach(s=>{if(!cp2.some(x=>x.stationuuid==s.stationuuid))cp2.push(s)});
+draw();
+}catch(e){}
+}
+})();
+</script>
 </body>
 </html>
