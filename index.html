@@ -433,7 +433,7 @@ let f=d.filter(x=>(p[1]=='*'||(p[1]?x.country==p[1]:
 ['India','Sri Lanka','Singapore','Malaysia','United Arab Emirates',''].includes(x.country)))
 &&!/(hyderabad|delhi|telugu|vijayawada|bangalore|bengaluru|mumbai|kolkata|pune|kochi|mysore)/.test(x.name.toLowerCase()))
 .sort((a,b)=>(b.url_resolved.startsWith('https')-a.url_resolved.startsWith('https'))||b.clickcount-a.clickcount);
-if(f[0]&&i!=16&&i!=17)hd[i]=f[0];draw()})});
+if(f[0]&&i!=15&& i!=16&&i!=17)hd[i]=f[0];draw()})});
 draw();
 </script>
 <script>
@@ -452,10 +452,10 @@ if(s){hd[p[1]]=s;draw()}})});
 <script>
 hd[12]={name:'Athavan FM 95.3',country:'Sri Lanka',url_resolved:'https://stream.zeno.fm/ngpcnj4t56gvv',favicon:''};
 hd[13]={name:'Tamil FM 99.5',country:'Sri Lanka',url_resolved:'https://shaincast.caster.fm:47814/listen.mp3',favicon:''};
-hd[29]={name:'Cir FM',country:'Sri Lanka',url_resolved:'https://220.247.234.207:8000/cirstream',favicon:''};
+hd[29]={name:'Cir FM',country:'Sri Lanka',url_resolved:'https://220.247.234.207:8000/cirstream',favicon:''};hd[15]={name:'SLBC Thendral FM',country:'Sri Lanka',url_resolved:'https://220.247.234.207:8000/thendralstream',favicon:''};
 hd[17]={name:'SLBC Pirai FM',country:'Sri Lanka',url_resolved:'https://220.247.234.207:8000/piraistream',favicon:''};hd[16]={name:'SLBC Yaal FM',country:'Sri Lanka',url_resolved:'https://220.247.234.207:8000/yaalstream',favicon:''};
 if(hd[16]&&/yaazhisai/i.test(hd[16].name))delete hd[16];
-[['thendral',15,/thendral/],
+[
 ['89-4-tamil-fm',20,/89-4-tamil/],
 ['gilli',21,/gilli/],['varnam',24,/varnam/],
 ['polimer',25,/polimer/],['puthiya',26,/puthiya/],
