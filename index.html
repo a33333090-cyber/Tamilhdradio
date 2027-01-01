@@ -463,7 +463,7 @@ fetch('https://de1.api.radio-browser.info/json/stations/byname/'+p[0])
 .then(r=>r.json()).then(d=>{
 let s=d.filter(x=>p[2].test(x.name.toLowerCase()))
 .sort((a,b)=>b.clickcount-a.clickcount)[0];
-if(s&&!hd[p[1]]){hd[p[1]]=s;draw()}})});
+if(s){hd[p[1]]=s;draw()}})});
 draw();
 </script>
 <script>
